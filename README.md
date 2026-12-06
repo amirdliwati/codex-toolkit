@@ -34,6 +34,17 @@ codex plugin marketplace add .
 codex plugin add codex-toolkit@toolkit-marketplace
 ```
 
+### إذا ظهر Filename too long على Windows
+
+بعض ملفات المهارات إلها مسارات طويلة. افتح PowerShell بمجلد مساره قصير وعندك صلاحية تكتب فيه، ونزّل المستودع بهالأوامر.
+
+```powershell
+git -c core.longpaths=true clone https://github.com/amirdliwati/codex-toolkit.git ct
+Set-Location ct
+codex plugin marketplace add .
+codex plugin add codex-toolkit@toolkit-marketplace
+```
+
 ## محتوى الإضافة
 
 ملف تعريف الإضافة موجود في `plugins/codex-toolkit/.codex-plugin/plugin.json`، وفهرس التثبيت في `.agents/plugins/marketplace.json`. لكل مهارة مجلد فيه تعليماتها وملفاتها المساعدة. ملفات الترخيص والإشعارات المرفقة موجودة داخل مجلدات المهارات المعنية.
