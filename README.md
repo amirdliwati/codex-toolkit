@@ -1,44 +1,44 @@
+**README** · [Arabic](README.ar.md)
+
 # Codex Toolkit
 
-[English](README.en.md)
+Codex Toolkit is a Codex plugin with 128 skills for programming, design, data analysis, document work, and creative production. It includes configurations for seven MCP servers that run on your computer.
 
-إضافة لـ Codex بتجمع 128 مهارة للبرمجة والتصميم وتحليل البيانات والمستندات والإنتاج الإبداعي. معها إعدادات 7 خوادم MCP بتشتغل على جهازك.
+## Install from GitHub
 
-## التثبيت من GitHub
-
-من الطرفية على جهازك، استخدم نسخة من Codex CLI تدعم أمر `codex plugin` وشغّل الأمرين بالترتيب.
+Use a version of the Codex CLI that supports `codex plugin`. Run these commands in order in your terminal.
 
 ```sh
 codex plugin marketplace add amirdliwati/codex-toolkit
 codex plugin add codex-toolkit@toolkit-marketplace
 ```
 
-افتح محادثة جديدة وجرّب تطلب «استخدم مهارة data-visualization لتختار الرسم المناسب لبياناتي». للتحقق من التثبيت شغّل `codex plugin list --marketplace toolkit-marketplace --json` وتأكد إن `installed` و`enabled` قيمتهم `true`.
+Open a new chat and try asking “Use the data-visualization skill to choose a chart for my data.” To verify the installation, run `codex plugin list --marketplace toolkit-marketplace --json` and check that both `installed` and `enabled` are `true`.
 
-## خوادم MCP
+## MCP servers
 
-| الخوادم | المطلوب على جهازك |
+| Servers | Local requirements |
 | --- | --- |
-| Desktop Commander، Chrome DevTools، Playwright، Three.js DevTools، Affinity | Node.js 22.18 أو أحدث من سلسلة 22، مع npm وnpx |
-| Comfy MCP | uv وفيه أمر uvx، وبيئة ComfyUI للمهام اللي بتحتاجها |
-| Blender MCP | uv وGit، وBlender مع تفعيل الربط حسب تعليمات خادم Blender |
+| Desktop Commander, Chrome DevTools, Playwright, Three.js DevTools, Affinity | Node.js 22.18 or a later 22.x release, with npm and npx |
+| Comfy MCP | uv with the uvx command, plus a ComfyUI environment for tasks that need it |
+| Blender MCP | uv, Git, and Blender with the connection enabled as described in the Blender server instructions |
 
-الإضافة بتضمّ إعدادات التشغيل. عند تشغيل الخوادم لأول مرة، بيحتاج npx وuvx اتصال بالإنترنت لتنزيل الحزم. الأدوات اللي بتتحكّم بتطبيق مثل Affinity أو Blender بتحتاج التطبيق والربط الخاص فيه على نفس الجهاز.
+The plugin includes the server launch settings. On first launch, npx and uvx need an internet connection to download packages. Tools that control an application such as Affinity or Blender require the application and its integration to be set up on the same computer.
 
-[إعدادات الخوادم](plugins/codex-toolkit/.mcp.json) · [مجلد المهارات](plugins/codex-toolkit/skills) · [توثيق إضافات Codex](https://learn.chatgpt.com/docs/plugins)
+[Server settings](plugins/codex-toolkit/.mcp.json) · [Skills directory](plugins/codex-toolkit/skills) · [Codex plugin documentation](https://learn.chatgpt.com/docs/plugins)
 
-## التثبيت من نسخة محلية
+## Install from a local copy
 
-افتح الطرفية داخل مجلد المستودع اللي فيه هالملف.
+Open a terminal in the repository directory that contains this file.
 
 ```sh
 codex plugin marketplace add .
 codex plugin add codex-toolkit@toolkit-marketplace
 ```
 
-### إذا ظهر Filename too long على Windows
+### If Windows reports `Filename too long`
 
-بعض ملفات المهارات إلها مسارات طويلة. افتح PowerShell بمجلد مساره قصير وعندك صلاحية تكتب فيه، ونزّل المستودع بهالأوامر.
+Some skill files have long paths. Open PowerShell in a directory with a short path where you have write access. Run these commands to clone the repository and install the plugin.
 
 ```powershell
 git -c core.longpaths=true clone https://github.com/amirdliwati/codex-toolkit.git ct
@@ -47,6 +47,6 @@ codex plugin marketplace add .
 codex plugin add codex-toolkit@toolkit-marketplace
 ```
 
-## محتوى الإضافة
+## Plugin contents
 
-ملف تعريف الإضافة موجود في `plugins/codex-toolkit/.codex-plugin/plugin.json`، وفهرس التثبيت في `.agents/plugins/marketplace.json`. لكل مهارة مجلد فيه تعليماتها وملفاتها المساعدة. ملفات الترخيص والإشعارات المرفقة موجودة داخل مجلدات المهارات المعنية.
+The plugin manifest is in `plugins/codex-toolkit/.codex-plugin/plugin.json`, and the marketplace catalog is in `.agents/plugins/marketplace.json`. Each skill has its own directory with instructions and supporting files. Bundled license and notice files are in the directories of the skills they apply to.
